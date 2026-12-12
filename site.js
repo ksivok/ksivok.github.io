@@ -127,14 +127,14 @@
                 const detail = messages.join(' ').slice(0, 500);
                 showStatus(detail
                     ? 'Please check your message: ' + detail + ' Your text has been kept. A new spam check will run when you retry.'
-                    : 'The service could not accept your message. Your text has been kept. Please try later or email ksivok@gmail.com.', 'error', true);
+                    : 'The service could not accept your message. Your text has been kept. Please try later or email ksivok.games@gmail.com.', 'error', true);
             } else {
-                showStatus('We could not confirm that your message was accepted. Your text has been kept. Please wait before retrying, or email ksivok@gmail.com.', 'error', true);
+                showStatus('We could not confirm that your message was accepted. Your text has been kept. Please wait before retrying, or email ksivok.games@gmail.com.', 'error', true);
             }
         } catch (_) {
             showStatus(posted
-                ? 'We could not confirm that your message was sent. Your text has been kept. Please wait before retrying, check your connection, or email ksivok@gmail.com.'
-                : 'The spam check could not complete, so your message was not sent. Your text has been kept. Please try again or email ksivok@gmail.com.', 'error', true);
+                ? 'We could not confirm that your message was sent. Your text has been kept. Please wait before retrying, check your connection, or email ksivok.games@gmail.com.'
+                : 'The spam check could not complete, so your message was not sent. Your text has been kept. Please try again or email ksivok.games@gmail.com.', 'error', true);
         } finally {
             window.clearTimeout(timeout);
             controller = null;
@@ -158,7 +158,7 @@
         window.clearTimeout(loadTimeout);
         if (!submitting) {
             button.disabled = true;
-            showStatus('The CAPTCHA could not load. Your text is still here. Please reload the page or email ksivok@gmail.com directly.', 'error');
+            showStatus('The CAPTCHA could not load. Your text is still here. Please reload the page or email ksivok.games@gmail.com directly.', 'error');
         }
     }
 
