@@ -67,8 +67,13 @@ function localReference(value, from) {
     }
 }
 
+// Every page a visitor or a crawler can reach. 404.html is served for unknown URLs and stays out of the index.
+const indexedPages = ['index.html', 'gardenkin.html', 'contact.html', 'privacy.html', 'terms.html',
+    'chicken-yeet-privacy.html', 'monster-chain-privacy.html'];
+const allPages = indexedPages.concat('404.html');
+
 check('local page links, assets, anchors, and unique IDs', () => {
-    for (const page of ['index.html', 'gardenkin.html', 'contact.html', 'privacy.html']) {
+    for (const page of allPages) {
         const doc = readDocument(page);
         assert.ok(!/<\/[a-z][\w:-]*\s+[^\s>]/i.test(doc.html), page + ' has a closing tag with unexpected attributes');
         assert.equal(new Set(doc.ids).size, doc.ids.length, page + ' has duplicate IDs');
@@ -86,6 +91,87 @@ check('local page links, assets, anchors, and unique IDs', () => {
     }
     const css = fs.readFileSync(path.join(root, 'style.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
     for (const match of css.matchAll(/url\(\s*['"]?([^'"\s)]+)['"]?\s*\)/g)) localReference(match[1], 'style.css');
+});
+
+function metaContent(doc, key, value) {
+    return doc.tags.find(node => node.tag === 'meta' && node.attrs[key] === value)?.attrs.content;
+}
+
+check('search and sharing metadata on every page', () => {
+    const titles = new Set();
+    const descriptions = new Set();
+    for (const page of allPages) {
+        const doc = readDocument(page);
+        const indexed = indexedPages.includes(page);
+        const url = 'https://ksivok-games.org/' + (page === 'index.html' ? '' : page);
+        assert.equal(doc.tags.find(node => node.tag === 'html')?.attrs.lang, 'en', page + ' must declare its language');
+        const title = decode((doc.html.match(/<title>([^<]*)<\/title>/i) || [])[1] || '').trim();
+        assert.ok(title.length >= 15 && title.length <= 65, page + ' title length is ' + title.length);
+        assert.ok(!titles.has(title), page + ' repeats another page title');
+        titles.add(title);
+        const description = metaContent(doc, 'name', 'description') || '';
+        assert.ok(description.length >= 70 && description.length <= 170, page + ' description length is ' + description.length);
+        assert.ok(!descriptions.has(description), page + ' repeats another page description');
+        descriptions.add(description);
+        assert.equal(doc.tags.filter(node => node.tag === 'h1').length, 1, page + ' must have exactly one h1');
+        const canonical = doc.tags.filter(node => node.tag === 'link' && node.attrs.rel === 'canonical');
+        const robots = metaContent(doc, 'name', 'robots') || '';
+        if (indexed) {
+            assert.equal(canonical.length, 1, page + ' needs one canonical link');
+            assert.equal(canonical[0].attrs.href, url);
+            assert.equal(metaContent(doc, 'property', 'og:url'), url);
+            assert.ok(!/noindex/i.test(robots), page + ' must stay indexable');
+        } else {
+            assert.equal(canonical.length, 0, page + ' must not claim a canonical URL');
+            assert.match(robots, /noindex/i, page + ' must be noindex');
+        }
+        for (const property of ['og:title', 'og:description', 'og:site_name', 'og:type', 'og:image:alt']) {
+            assert.ok(metaContent(doc, 'property', property), page + ' is missing ' + property);
+        }
+        const image = metaContent(doc, 'property', 'og:image') || '';
+        assert.match(image, /^https:\/\/ksivok-games\.org\/images\//, page + ' og:image must be an absolute URL on this site');
+        assert.equal(metaContent(doc, 'name', 'twitter:image'), image);
+        assert.equal(metaContent(doc, 'name', 'twitter:card'), 'summary_large_image');
+        // Nothing render-blocking from another host: fonts, icons and styles are served from this site.
+        for (const node of doc.tags) {
+            if (node.tag === 'link' && /stylesheet|preload/.test(node.attrs.rel || '')) {
+                assert.ok(!/^(?:https?:)?\/\//.test(node.attrs.href), page + ' loads a third-party resource: ' + node.attrs.href);
+            }
+            if (node.tag === 'script' && node.attrs.src) {
+                assert.ok(!/^(?:https?:)?\/\//.test(node.attrs.src), page + ' loads a third-party script: ' + node.attrs.src);
+            }
+            if (node.tag === 'a' && node.attrs.target === '_blank') {
+                assert.match(node.attrs.rel || '', /\bnoopener\b/, page + ' opens ' + node.attrs.href + ' without rel=noopener');
+            }
+            if (node.tag === 'img') {
+                assert.ok('alt' in node.attrs, page + ' image without alt: ' + node.attrs.src);
+                assert.ok(node.attrs.width && node.attrs.height, page + ' image without dimensions: ' + node.attrs.src);
+            }
+        }
+        for (const block of doc.html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+            assert.doesNotThrow(() => JSON.parse(block[1]), page + ' has invalid JSON-LD');
+        }
+    }
+});
+
+check('robots.txt, sitemap.xml, and Steam campaign links', () => {
+    const robots = fs.readFileSync(path.join(root, 'robots.txt'), 'utf8');
+    assert.match(robots, /^User-agent: \*$/m);
+    assert.ok(!/^Disallow: \/\s*$/m.test(robots), 'robots.txt must not block the whole site');
+    assert.match(robots, /^Sitemap: https:\/\/ksivok-games\.org\/sitemap\.xml$/m);
+    const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
+    const listed = Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g), match => match[1]).sort();
+    const expected = indexedPages.map(page => 'https://ksivok-games.org/' + (page === 'index.html' ? '' : page)).sort();
+    assert.deepEqual(listed, expected, 'sitemap.xml must list exactly the indexable pages');
+    for (const page of allPages) {
+        for (const node of readDocument(page).tags) {
+            if (node.tag !== 'a' || !/^https:\/\/store\.steampowered\.com\//.test(node.attrs.href || '')) continue;
+            const link = new URL(node.attrs.href);
+            assert.equal(link.searchParams.get('utm_source'), 'ksivok-games', page + ' Steam link without utm_source');
+            assert.equal(link.searchParams.get('utm_medium'), 'website', page + ' Steam link without utm_medium');
+            assert.match(link.searchParams.get('utm_campaign') || '', /^[a-z0-9-]+$/, page + ' Steam link without utm_campaign');
+        }
+    }
 });
 
 const contact = readDocument('contact.html');

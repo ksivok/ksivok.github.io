@@ -3,27 +3,56 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/; connect-src 'self' https://formspree.io https://www.google.com/recaptcha/; frame-src https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self'; form-action https://formspree.io; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/; connect-src 'self' https://formspree.io https://www.google.com/recaptcha/; frame-src https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/; style-src 'self'; font-src 'self'; img-src 'self'; form-action https://formspree.io; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>Contact &amp; Feedback | Ksivok Games</title>
     <meta name="description" content="Send Ksivok Games a question, game suggestion, or bug report. Contact the developer of Gardenkin and other independent games.">
     <link rel="canonical" href="https://ksivok-games.org/contact.html">
-    <link rel="stylesheet" href="style.css?v=1.5">
-    <link rel="icon" href="favicon.png" type="image/png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Ksivok Games">
+    <meta property="og:title" content="Contact &amp; Feedback | Ksivok Games">
+    <meta property="og:description" content="Send Ksivok Games a question, game suggestion, or bug report. Contact the developer of Gardenkin and other independent games.">
+    <meta property="og:url" content="https://ksivok-games.org/contact.html">
+    <meta property="og:image" content="https://ksivok-games.org/images/brand/og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Ksivok Games: Tiny studio. Loads of games. Art from Gardenkin, Deckload and other games.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://ksivok-games.org/images/brand/og.jpg">
+    <meta name="theme-color" content="#4a1fb8">
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="preload" href="fonts/digitalt.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css?v=2.0">
 </head>
 <body class="site-page contact-page">
     <a class="skip-link" href="#main">Skip to content</a>
     <nav class="navbar" aria-label="Main navigation">
         <div class="nav-content">
-            <a class="logo brand-link" href="index.html"><img src="logo.svg" alt=""><span>KSIVOK GAMES</span></a>
-            <div class="nav-links"><a href="gardenkin.html">Gardenkin</a><a href="index.html#games">Games</a><a href="index.html#about">About</a><a href="contact.html" aria-current="page">Contact</a><a href="privacy.html">Privacy</a></div>
+            <a class="logo brand-link" href="/" aria-label="Ksivok Games home"><img src="logo.svg" width="40" height="40" alt=""><span>KSIVOK GAMES</span></a>
+            <div class="nav-links">
+                <a class="nav-wide" href="gardenkin.html">Gardenkin</a>
+                <a href="/#games">Games</a>
+                <a href="/#about">About</a>
+                <a href="contact.html" aria-current="page">Contact</a>
+                <a class="nav-cta nav-wide" href="https://store.steampowered.com/app/5454520/Gardenkin/?utm_source=ksivok-games&amp;utm_medium=website&amp;utm_campaign=gardenkin" target="_blank" rel="noopener">Play the demo</a>
+            </div>
         </div>
     </nav>
-    <main class="page-main" id="main">
-        <header class="page-intro"><p class="eyebrow">A direct line to the developer</p><h1>Let's talk games</h1><p class="page-lead">Found a bug, have an idea, or just want to say hello? I'd love to hear from you.</p></header>
+    <main id="main">
+        <header class="page-hero">
+            <div class="page-hero-inner">
+                <p class="eyebrow">A direct line to the developer</p>
+                <h1>Let's talk games</h1>
+                <p class="page-lead">Found a bug, have an idea, or just want to say hello? I'd love to hear from you.</p>
+            </div>
+        </header>
+        <div class="page-main">
         <div class="contact-grid">
             <section class="contact-panel" aria-labelledby="form-title">
                 <h2 id="form-title">Send a message</h2>
@@ -39,7 +68,7 @@
                             <div class="form-field"><label for="email">Your email *</label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="email-help"><small id="email-help">So I can reply to you.</small></div>
                         </div>
                         <div class="form-row">
-                            <div class="form-field"><label for="game">Which game?</label><select id="game" name="game"><option value="general">General / other</option><option value="gardenkin">Gardenkin</option><option value="chicken-yeet">Chicken Yeet</option><option value="magnet-sort">Magnet Sort</option><option value="find-a-letter">Find A Letter</option><option value="memory-pairs">Match All Pairs</option><option value="museum-night-shift">Museum Night Shift</option><option value="oddwish-well">Oddwish Well</option><option value="roblox">Roblox games</option></select></div>
+                            <div class="form-field"><label for="game">Which game?</label><select id="game" name="game"><option value="general">General / other</option><option value="gardenkin">Gardenkin</option><option value="deckload">Deckload</option><option value="chicken-yeet">Chicken Yeet</option><option value="monster-chain">Monster Chain</option><option value="magnet-sort">Magnet Sort</option><option value="find-a-letter">Find A Letter</option><option value="memory-pairs">Match All Pairs</option><option value="museum-night-shift">Museum Night Shift</option><option value="oddwish-well">Oddwish Well</option><option value="dungeon-shop-rush">Dungeon Shop Rush</option><option value="roblox">Roblox games</option></select></div>
                             <div class="form-field"><label for="topic">What is it about?</label><select id="topic" name="topic"><option value="feedback">Feedback / idea</option><option value="bug">Bug report</option><option value="question">Question</option><option value="business">Business enquiry</option><option value="privacy">Privacy / data request</option></select></div>
                         </div>
                         <div class="form-field"><label for="message">Your message *</label><textarea id="message" name="message" rows="8" maxlength="5000" required aria-describedby="message-help"></textarea><small id="message-help">For a bug report, please include your device, game version, and what happened. Up to 5,000 characters.</small></div>
@@ -53,8 +82,49 @@
             </section>
             <aside class="contact-aside" aria-labelledby="email-title"><div class="contact-panel"><p class="eyebrow">Prefer your email app?</p><h2 id="email-title">Write directly</h2><a class="email-link" href="mailto:ksivok.games@gmail.com">ksivok.games@gmail.com</a><p>Questions about Gardenkin, feedback on any of my games, and collaboration ideas are all welcome.</p></div><div class="contact-panel"><h2>A useful bug report</h2><ul class="feature-list"><li>Game name and version, if you know it.</li><li>Your device and operating system.</li><li>Steps to reproduce the problem.</li><li>What you expected, and what happened instead.</li></ul><p class="form-note">There are no file uploads on this form. If a screenshot would help, mention it and I can follow up by email.</p></div></aside>
         </div>
+        </div>
     </main>
-    <footer><div class="footer-content"><div class="footer-section"><h3>Ksivok Games</h3><p>Independent games by Andrey.</p><p><a href="index.html#games">Explore all games</a></p></div><div class="footer-section"><h3>Information</h3><p><a href="gardenkin.html">Gardenkin</a></p><p><a href="privacy.html">Privacy policy</a></p></div></div><div class="footer-bottom"><p>&copy; <span id="year"></span> Ksivok Games. All rights reserved.</p></div></footer>
-    <script src="site.js?v=1.6" defer></script>
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section footer-brand">
+                <a class="logo brand-link" href="/"><img src="logo.svg" width="36" height="36" alt=""><span>KSIVOK GAMES</span></a>
+                <p>Independent games for PC, Android, the browser and Roblox.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Games</h3>
+                <p><a href="gardenkin.html">Gardenkin</a></p>
+                <p><a href="https://store.steampowered.com/app/5831920/Deckload/?utm_source=ksivok-games&amp;utm_medium=website&amp;utm_campaign=deckload" target="_blank" rel="noopener">Deckload on Steam</a></p>
+                <p><a href="/#games">All games</a></p>
+                <p><a href="https://play.google.com/store/apps/dev?id=6354794172519144529" target="_blank" rel="noopener">Google Play</a></p>
+                <p><a href="https://www.roblox.com/groups/213518366/W-W-B-R" target="_blank" rel="noopener">Roblox group</a></p>
+            </div>
+            <div class="footer-section">
+                <h3>Studio</h3>
+                <p><a href="/#about">About</a></p>
+                <p><a href="contact.html">Contact &amp; feedback</a></p>
+                <p><a href="mailto:ksivok.games@gmail.com">ksivok.games<wbr>@gmail.com</a></p>
+            </div>
+            <div class="footer-section">
+                <h3>Follow</h3>
+                <p><a href="https://www.youtube.com/@ksivok-games/shorts" target="_blank" rel="noopener">YouTube</a></p>
+                <p><a href="https://x.com/ksivokgames" target="_blank" rel="noopener">X</a></p>
+                <p><a href="https://bsky.app/profile/ksivokgames.bsky.social" target="_blank" rel="noopener">Bluesky</a></p>
+                <p><a href="https://www.instagram.com/ksivokgames/" target="_blank" rel="noopener">Instagram</a></p>
+                <p><a href="https://www.facebook.com/ksivokgames/" target="_blank" rel="noopener">Facebook</a></p>
+                <p><a href="https://www.linkedin.com/in/andrey-panteleev-b9366a114/" target="_blank" rel="noopener">LinkedIn</a></p>
+            </div>
+            <div class="footer-section">
+                <h3>Legal</h3>
+                <p><a href="privacy.html">Privacy Policy</a></p>
+                <p><a href="terms.html">Terms of Service</a></p>
+                <p><a href="chicken-yeet-privacy.html">Chicken Yeet privacy</a></p>
+                <p><a href="monster-chain-privacy.html">Monster Chain privacy</a></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; <span id="year"></span> Ksivok Games. All rights reserved.</p>
+        </div>
+    </footer>
+    <script src="site.js?v=2.0" defer></script>
 </body>
 </html>

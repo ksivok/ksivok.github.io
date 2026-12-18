@@ -37,6 +37,28 @@
     const year = document.getElementById('year');
     if (year) year.textContent = String(new Date().getFullYear());
 
+    // Catalogue filter: every game stays in the HTML, so the page works (and is indexed) without it.
+    const filters = document.getElementById('game-filters');
+    const grid = document.getElementById('catalog-grid');
+    if (filters && grid) {
+        const buttons = Array.from(filters.querySelectorAll('button[data-filter]'));
+        const tiles = Array.from(grid.querySelectorAll('[data-platforms]'));
+        const empty = document.getElementById('catalog-empty');
+        const applyFilter = function (platform) {
+            let shown = 0;
+            tiles.forEach(function (tile) {
+                const match = platform === 'all' || tile.dataset.platforms.split(' ').includes(platform);
+                tile.hidden = !match;
+                if (match) shown++;
+            });
+            grid.classList.toggle('is-filtered', platform !== 'all');
+            buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filter === platform)));
+            if (empty) empty.hidden = shown > 0;
+        };
+        filters.hidden = false;
+        buttons.forEach(button => button.addEventListener('click', () => applyFilter(button.dataset.filter)));
+    }
+
     const form = document.getElementById('contact-form');
     if (!form) return;
 
