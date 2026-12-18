@@ -59,6 +59,34 @@
         buttons.forEach(button => button.addEventListener('click', () => applyFilter(button.dataset.filter)));
     }
 
+    // Gameplay clips: muted loops that play only while on screen. Without this they are plain videos with controls.
+    const clips = document.getElementById('clips');
+    if (clips && 'IntersectionObserver' in window
+            && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+        const observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                const video = entry.target;
+                if (entry.isIntersecting) {
+                    video.dataset.onScreen = '1';
+                    if (video.dataset.held !== '1') {
+                        const started = video.play();
+                        if (started && started.catch) started.catch(function () {});
+                    }
+                } else {
+                    video.dataset.onScreen = '';
+                    video.pause();
+                }
+            });
+        }, { threshold: 0.4 });
+        Array.from(clips.querySelectorAll('video')).forEach(function (video) {
+            video.muted = true;
+            // A pause the visitor makes is kept: the clip does not restart when it scrolls back into view.
+            video.addEventListener('pause', function () { if (video.dataset.onScreen === '1') video.dataset.held = '1'; });
+            video.addEventListener('play', function () { video.dataset.held = ''; });
+            observer.observe(video);
+        });
+    }
+
     const form = document.getElementById('contact-form');
     if (!form) return;
 

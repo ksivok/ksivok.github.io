@@ -68,7 +68,7 @@ function localReference(value, from) {
 }
 
 // Every page a visitor or a crawler can reach. 404.html is served for unknown URLs and stays out of the index.
-const indexedPages = ['index.html', 'gardenkin.html', 'contact.html', 'privacy.html', 'terms.html',
+const indexedPages = ['index.html', 'gardenkin.html', 'deckload.html', 'contact.html', 'privacy.html', 'terms.html',
     'chicken-yeet-privacy.html', 'monster-chain-privacy.html'];
 const allPages = indexedPages.concat('404.html');
 

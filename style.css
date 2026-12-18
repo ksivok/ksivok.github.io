@@ -665,6 +665,10 @@ footer { padding: 4.5rem 2rem 2rem; background: var(--ink); color: var(--cream);
     .featured-game.is-reverse .feature-art { order: 0; }
 }
 
+@media (max-width: 900px) {
+    .nav-links .nav-game { display: none; }
+}
+
 @media (max-width: 640px) {
     body { font-size: 1rem; }
     .nav-content { padding: 0.4rem 1rem 0.4rem 0.75rem; }
@@ -785,19 +789,26 @@ button.web-button:disabled { opacity: 0.5; cursor: not-allowed; transform: none;
 .legal-body ul { margin: 0 0 1rem 1.3rem; }
 .legal-body li { margin-bottom: 0.4rem; }
 
-/* Gardenkin: full-width key art, then the page on cream. */
-.garden-banner { display: flex; align-items: flex-end; min-height: clamp(520px, 43vw, 640px); padding: 9rem 2rem 4rem; border-bottom: var(--edge); background: linear-gradient(90deg, rgba(10, 24, 18, 0.9) 0%, rgba(10, 24, 18, 0.62) 40%, rgba(10, 24, 18, 0.05) 72%), url("images/gardenkin/hero.webp") center / cover no-repeat, #172d28; color: var(--cream); }
-.garden-banner-inner { width: 100%; max-width: var(--wrap); margin: 0 auto; }
-.garden-banner-copy { max-width: 38rem; }
-.garden-banner h1 { margin-bottom: 0.75rem; line-height: 0; }
+/* Game pages (Gardenkin, Deckload): full-width key art, then the page on cream. */
+.game-banner { display: flex; align-items: flex-end; min-height: clamp(520px, 43vw, 640px); padding: 9rem 2rem 4rem; border-bottom: var(--edge); color: var(--cream); }
+.garden-banner { background: linear-gradient(90deg, rgba(10, 24, 18, 0.9) 0%, rgba(10, 24, 18, 0.62) 40%, rgba(10, 24, 18, 0.05) 72%), url("images/gardenkin/hero.webp") center / cover no-repeat, #172d28; }
+/* The art is pushed right so the boat clears the copy; the gradient is solid over the strip that leaves bare. */
+.deck-banner { background: linear-gradient(90deg, #06162c 0%, #06162c 7vw, rgba(6, 22, 44, 0.7) 34%, rgba(6, 22, 44, 0.04) 68%), url("images/deckload/hero.webp") 7vw center / cover no-repeat, #06162c; }
+.deck-banner .game-banner-copy { max-width: 31rem; }
+.game-banner-inner { width: 100%; max-width: var(--wrap); margin: 0 auto; }
+.game-banner-copy { max-width: 38rem; }
+.game-banner h1 { margin-bottom: 0.75rem; line-height: 0; }
+.deck-banner h1 { margin-bottom: 1rem; font-size: clamp(3.6rem, 10vw, 6.75rem); letter-spacing: 0.02em; line-height: 0.9; text-shadow: 0 0.07em 0 var(--ink), 0 0 2rem rgba(6, 22, 44, 0.6); }
 .garden-logo { width: min(100%, 460px); height: auto; filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.55)); }
-.garden-banner .page-lead { margin-top: 0; color: #f3f7ea; font-family: var(--display); font-size: clamp(1.45rem, 3vw, 2.1rem); letter-spacing: 0.02em; line-height: 1.1; text-transform: uppercase; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65); }
-.garden-banner .game-tags { margin: 1.25rem 0 1.6rem; }
+.game-banner .page-lead { margin-top: 0; color: #f3f7ea; font-family: var(--display); font-size: clamp(1.45rem, 3vw, 2.1rem); letter-spacing: 0.02em; line-height: 1.1; text-transform: uppercase; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65); }
+.game-banner .game-tags { margin: 1.25rem 0 1.6rem; }
 .garden-banner .game-tags li { background: rgba(10, 24, 18, 0.55); }
+.deck-banner .game-tags li { background: rgba(6, 22, 44, 0.55); }
 .garden-page .eyebrow { color: var(--grass); }
-.garden-story, .support-panel { max-width: 50rem; }
-.garden-story p, .support-panel p { font-size: 1.12rem; }
-.garden-page .page-main > .page-section:first-child { margin-top: 0; }
+.deck-page .eyebrow { color: var(--sea); }
+.game-story, .support-panel { max-width: 50rem; }
+.game-story p, .support-panel p { font-size: 1.12rem; }
+.game-page .page-main > .page-section:first-child { margin-top: 0; }
 .shot-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem; margin-top: 2rem; }
 .shot { min-width: 0; overflow: hidden; border: var(--edge); border-radius: 20px; background: var(--paper); box-shadow: 6px 6px 0 var(--ink); }
 .shot a { display: block; overflow: hidden; border-bottom: var(--edge); line-height: 0; }
@@ -808,9 +819,17 @@ button.web-button:disabled { opacity: 0.5; cursor: not-allowed; transform: none;
 .shot.is-video figcaption { font-family: var(--display); font-size: 1.15rem; letter-spacing: 0.03em; text-transform: uppercase; }
 .feature-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.6rem; margin-top: 2rem; }
 .feature-panel p { margin-bottom: 0; }
+.feature-grid.is-four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.feature-rows { display: grid; gap: 3.5rem; margin-top: 2.5rem; }
+.feature-row { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 2.75rem; align-items: center; }
+.feature-row:nth-child(even) .shot { order: 2; }
+.feature-row h3 { margin-bottom: 0.8rem; font-size: clamp(1.5rem, 2.6vw, 2.05rem); line-height: 1.05; text-wrap: balance; }
+.feature-row p { margin-bottom: 0; font-size: 1.12rem; }
+.shot.is-clip video { display: block; border-bottom: 0; background: #081a30; }
 .feature-number { display: grid; place-items: center; width: 3rem; height: 3rem; margin-bottom: 1rem; padding-top: 0.15rem; border: var(--edge); border-radius: 50%; background: var(--sun); font-family: var(--display); font-size: 1.25rem; rotate: -6deg; }
 .release-panel { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2rem; align-items: center; padding: 2.25rem; border: var(--edge); border-radius: 26px; background: var(--grass); box-shadow: 9px 9px 0 var(--ink); color: var(--cream); }
 .release-panel .eyebrow { color: var(--sun); }
+.deck-page .release-panel { background: var(--sea); }
 .release-panel p:last-child { margin-bottom: 0; }
 .release-actions { flex-direction: column; align-items: stretch; }
 
@@ -820,15 +839,27 @@ button.web-button:disabled { opacity: 0.5; cursor: not-allowed; transform: none;
 .error-code { display: block; color: var(--sun); font-size: clamp(7rem, 24vw, 14rem); line-height: 0.85; }
 .error-page .game-buttons { justify-content: center; margin-top: 2rem; }
 
+@media (max-width: 1100px) {
+    .deck-banner { background: linear-gradient(90deg, #06162c 0%, #06162c 15vw, rgba(6, 22, 44, 0.7) 40%, rgba(6, 22, 44, 0.04) 70%), url("images/deckload/hero.webp") 15vw center / cover no-repeat, #06162c; }
+    .deck-banner .game-banner-copy { max-width: 27rem; }
+}
+
 @media (max-width: 900px) {
     .contact-grid { grid-template-columns: 1fr; }
-    .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    /* Deckload's art is 16:9, so below this width it sits above the copy as a band that always spans the page. */
+    .game-banner.deck-banner { --band: max(17rem, 56.3vw); min-height: 0; padding-top: calc(var(--band) - 1.5rem); padding-bottom: 2.5rem; background: linear-gradient(180deg, rgba(8, 26, 48, 0) calc(var(--band) - 11rem), #081a30 var(--band)), url("images/deckload/hero.webp") center top / max(100%, 30.2rem) auto no-repeat, #081a30; }
+    .deck-banner .game-banner-copy { max-width: none; }
+    .feature-grid, .feature-grid.is-four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .feature-rows { gap: 2.75rem; }
+    .feature-row { grid-template-columns: 1fr; gap: 1.25rem; }
+    .feature-row:nth-child(even) .shot { order: 0; }
     .release-panel { grid-template-columns: 1fr; }
     .release-actions { flex-direction: row; justify-self: start; }
 }
 
 @media (max-width: 760px) {
-    .garden-banner { min-height: 0; padding: 15.5rem 1.25rem 2.5rem; background: linear-gradient(180deg, rgba(18, 38, 29, 0) 6rem, #12261d 17rem), url("images/gardenkin/hero.webp") 72% top / auto 17rem no-repeat, #12261d; }
+    .game-banner { min-height: 0; padding: 15.5rem 1.25rem 2.5rem; }
+    .garden-banner { background: linear-gradient(180deg, rgba(18, 38, 29, 0) 6rem, #12261d 17rem), url("images/gardenkin/hero.webp") 72% top / auto 17rem no-repeat, #12261d; }
     .shot-grid { grid-template-columns: 1fr; }
 }
 
@@ -836,7 +867,7 @@ button.web-button:disabled { opacity: 0.5; cursor: not-allowed; transform: none;
     .page-hero { padding: 6.75rem 1.25rem 3rem; }
     .page-main { padding: 2.75rem 1.25rem 4rem; }
     .page-section { margin-top: 3.5rem; }
-    .feature-grid, .form-row { grid-template-columns: 1fr; }
+    .feature-grid, .feature-grid.is-four, .form-row { grid-template-columns: 1fr; }
     .contact-panel, .feature-panel { padding: 1.35rem; border-radius: 18px; box-shadow: 4px 4px 0 var(--ink); }
     .legal-body { border-radius: 18px; box-shadow: 4px 4px 0 var(--ink); }
     .shot { border-radius: 16px; box-shadow: 4px 4px 0 var(--ink); }
