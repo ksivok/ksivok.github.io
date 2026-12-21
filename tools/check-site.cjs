@@ -198,7 +198,7 @@ check('contact labels, required field names, and disabled fallback', () => {
     assert.equal(contact.byId('contact-submit').attrs.type, 'submit');
     assert.ok('disabled' in contact.byId('contact-fields').attrs);
     assert.ok('disabled' in contact.byId('contact-submit').attrs);
-    assert.ok(contact.tags.some(node => node.tag === 'a' && node.attrs.href === 'mailto:ksivok.games@gmail.com'));
+    assert.ok(contact.tags.some(node => node.tag === 'a' && node.attrs.href === 'mailto:inbox@ksivok-games.org'));
 });
 
 check('HTTPS fallback, explicit CAPTCHA configuration, and restricted CSP', () => {
