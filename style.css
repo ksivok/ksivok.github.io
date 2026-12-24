@@ -844,6 +844,12 @@ button.web-button:disabled { opacity: 0.5; cursor: not-allowed; transform: none;
 .feature-rows { display: grid; gap: 3.5rem; margin-top: 2.5rem; }
 .feature-row { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 2.75rem; align-items: center; }
 .feature-row:nth-child(even) .shot { order: 2; }
+/* A big screen: the page grows past the header and the clips take the larger share of their row. */
+@media (min-width: 1440px) {
+    .deck-page main { --wrap: clamp(1200px, 87.5vw, 1400px); }
+    .deck-page .feature-row { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); }
+    .deck-page .feature-row:nth-child(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr); }
+}
 .feature-row h3 { margin-bottom: 0.8rem; font-size: clamp(1.5rem, 2.6vw, 2.05rem); line-height: 1.05; text-wrap: balance; }
 .feature-row p { margin-bottom: 0; font-size: 1.12rem; }
 .shot.is-clip video { display: block; border-bottom: 0; background: #081a30; }
