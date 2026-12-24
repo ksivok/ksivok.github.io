@@ -819,7 +819,7 @@ button.web-button:disabled { opacity: 0.5; cursor: not-allowed; transform: none;
 .game-banner-inner { width: 100%; max-width: var(--wrap); margin: 0 auto; }
 .game-banner-copy { max-width: 38rem; }
 .game-banner h1 { margin-bottom: 0.75rem; line-height: 0; }
-.deck-banner h1 { margin-bottom: 1rem; font-size: clamp(3.6rem, 10vw, 6.75rem); letter-spacing: 0.02em; line-height: 0.9; text-shadow: 0 0.07em 0 var(--ink), 0 0 2rem rgba(6, 22, 44, 0.6); }
+.deck-logo { width: min(70%, 360px); height: auto; filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.55)); }
 .garden-logo { width: min(100%, 460px); height: auto; filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.55)); }
 .game-banner .page-lead { margin-top: 0; color: #f3f7ea; font-family: var(--display); font-size: clamp(1.45rem, 3vw, 2.1rem); letter-spacing: 0.02em; line-height: 1.1; text-transform: uppercase; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65); }
 .game-banner .game-tags { margin: 1.25rem 0 1.6rem; }
