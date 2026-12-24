@@ -852,6 +852,14 @@ button.web-button:disabled { opacity: 0.5; cursor: not-allowed; transform: none;
 .feature-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.6rem; margin-top: 2rem; }
 .feature-panel p { margin-bottom: 0; }
 .feature-grid.is-four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+/* The four cards show a close-up of a gallery screenshot: the same file, enlarged around a point. */
+.is-four .feature-panel { overflow: hidden; }
+.panel-crop { margin: -2rem -2rem 1.4rem; overflow: hidden; border-bottom: var(--edge); }
+.panel-crop img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: var(--at); scale: var(--zoom); transform-origin: var(--at); }
+.feature-panel:nth-child(1) .panel-crop { --at: 17% 90%; --zoom: 1.3; }
+.feature-panel:nth-child(2) .panel-crop { --at: 4% 74%; --zoom: 1.7; }
+.feature-panel:nth-child(3) .panel-crop { --at: 22% 19%; --zoom: 2.1; }
+.feature-panel:nth-child(4) .panel-crop { --at: 80% 29%; --zoom: 1.7; }
 .feature-rows { display: grid; gap: 3.5rem; margin-top: 2.5rem; }
 .feature-row { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 2.75rem; align-items: center; }
 .feature-row:nth-child(even) .shot { order: 2; }
@@ -906,6 +914,14 @@ button.web-button:disabled { opacity: 0.5; cursor: not-allowed; transform: none;
     .page-main { padding: 2.75rem 1.25rem 4rem; }
     .page-section { margin-top: 3.5rem; }
     .feature-grid, .feature-grid.is-four, .form-row { grid-template-columns: 1fr; }
+    /* On a phone the close-up stands at the left of the text, so the cards do not get taller. */
+    .is-four .feature-panel { position: relative; min-height: 8.5rem; padding-left: 8.6rem; }
+    .panel-crop { position: absolute; inset: 0 auto 0 0; width: 7.4rem; margin: 0; border-right: var(--edge); border-bottom: 0; }
+    .panel-crop img { height: 100%; aspect-ratio: auto; object-position: var(--at-tall); scale: none; }
+    .feature-panel:nth-child(1) .panel-crop { --at-tall: 56%; }
+    .feature-panel:nth-child(2) .panel-crop { --at-tall: 16%; }
+    .feature-panel:nth-child(3) .panel-crop { --at-tall: 20%; }
+    .feature-panel:nth-child(4) .panel-crop { --at-tall: 94%; }
     .contact-panel, .feature-panel { padding: 1.35rem; border-radius: 18px; box-shadow: 4px 4px 0 var(--ink); }
     .legal-body { border-radius: 18px; box-shadow: 4px 4px 0 var(--ink); }
     .shot { border-radius: 16px; box-shadow: 4px 4px 0 var(--ink); }
