@@ -826,7 +826,18 @@ button.web-button:disabled { opacity: 0.5; cursor: not-allowed; transform: none;
 .garden-banner .game-tags li { background: rgba(10, 24, 18, 0.55); }
 .deck-banner .game-tags li { background: rgba(6, 22, 44, 0.55); }
 .garden-page .eyebrow { color: var(--grass); }
+/* Deckload's own colours, from its key art and logo; the studio's header and footer keep theirs. */
+.deck-page main {
+    --ink: #142640;
+    --sea: #146a7c;
+    --violet: var(--sea);
+    --sun: #fca004;
+    --edge: 3px solid var(--ink);
+    color: var(--ink);
+}
+.deck-page main .web-button:not(.is-outline):hover { background: #ffb634; }
 .deck-page .eyebrow { color: var(--sea); }
+.deck-page .release-panel .eyebrow { color: #ffdf9e; }
 .game-story, .support-panel { max-width: 50rem; }
 .game-story p, .support-panel p { font-size: 1.12rem; }
 .game-page .page-main > .page-section:first-child { margin-top: 0; }
