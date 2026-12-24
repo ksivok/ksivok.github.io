@@ -116,6 +116,9 @@ a:focus-visible, video:focus-visible, button:focus-visible, input:focus-visible,
 .nav-links { display: flex; align-items: center; gap: 0.25rem 1.5rem; margin-left: auto; }
 
 .nav-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px; /* a finger's target; the bar is that tall anyway */
     font-family: var(--display);
     font-size: 1.05rem;
     letter-spacing: 0.04em;
