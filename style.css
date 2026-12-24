@@ -907,12 +907,16 @@ button.web-button:disabled { opacity: 0.5; cursor: not-allowed; transform: none;
     .game-banner { min-height: 0; padding: 15.5rem 1.25rem 2.5rem; }
     .garden-banner { background: linear-gradient(180deg, rgba(18, 38, 29, 0) 6rem, #12261d 17rem), url("images/gardenkin/hero.webp") 72% top / auto 17rem no-repeat, #12261d; }
     .shot-grid { grid-template-columns: 1fr; }
+    /* Deckload's twelve screenshots are one row to swipe; the next one shows at the edge. */
+    .deck-page .shot-grid { --side: 2rem; display: flex; gap: 1rem; margin-inline: calc(-1 * var(--side)); padding: 0 var(--side) 0.75rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--side); }
+    .deck-page .shot-grid .shot { flex: 0 0 86%; scroll-snap-align: start; }
 }
 
 @media (max-width: 640px) {
     .page-hero { padding: 6.75rem 1.25rem 3rem; }
     .page-main { padding: 2.75rem 1.25rem 4rem; }
     .page-section { margin-top: 3.5rem; }
+    .deck-page .shot-grid { --side: 1.25rem; }
     .feature-grid, .feature-grid.is-four, .form-row { grid-template-columns: 1fr; }
     /* On a phone the close-up stands at the left of the text, so the cards do not get taller. */
     .is-four .feature-panel { position: relative; min-height: 8.5rem; padding-left: 8.6rem; }
