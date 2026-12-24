@@ -69,8 +69,8 @@
   "Grab Brainrots in the centre, carry them to your base and merge units for huge multipliers.": "Хапайте брейнротів у центрі, несіть на свою базу й об'єднуйте юнітів заради величезних множників.",
   "No games on this platform yet.": "На цій платформі ігор поки немає.",
   "A small studio with a lot of games.": "Маленька студія, у якої багато ігор.",
-  "Ksivok Games is an independent studio founded by Andrey Panteleev. Most of the games here were designed, built and shipped solo, from five-minute mobile puzzles to Roblox arenas.": "Ksivok Games — незалежна студія, її засновник — Андрій Пантелєєв. Більшість ігор тут придумано, зібрано й випущено самотужки: від п'ятихвилинних мобільних головоломок до арен у Roblox.",
-  "Deckload is co-owned and built together with Yehor Kompantsev, and Gardenkin is the studio's first cozy sim for PC. Both are heading to Steam.": "Deckload ми робимо разом з Єгором Компанцевим, співвласником гри, а Gardenkin — перший затишний симулятор студії для ПК. Обидві гри вийдуть у Steam.",
+  "Ksivok Games is an independent studio founded by Andrey Panteleev. Most of the games here were designed, built and shipped solo, from five-minute mobile puzzles to Roblox arenas.": "Ksivok Games — незалежна студія, її засновник — Andrey Panteleev. Більшість ігор тут придумано, зібрано й випущено самотужки: від п'ятихвилинних мобільних головоломок до арен у Roblox.",
+  "Deckload is co-owned and built together with Yehor Kompantsev, and Gardenkin is the studio's first cozy sim for PC. Both are heading to Steam.": "Deckload ми робимо вдвох зі співвласником гри (Yehor Kompantsev), а Gardenkin — перший затишний симулятор студії для ПК. Обидві гри вийдуть у Steam.",
   "The people behind the games": "Люди, які роблять ігри",
   "Founder &amp; developer": "Засновник і розробник",
   "on LinkedIn": "у LinkedIn",
@@ -230,7 +230,7 @@
   "A boat with strapped crates and its searchlight on, sailing at sunset in front of mountains.": "Човен із закріпленими ящиками та ввімкненим прожектором іде на заході сонця на тлі гір.",
   "Sunsets, and nights lit by your own searchlight.": "Заходи сонця й ночі з вашим прожектором.",
   "From a two-person team": "Від команди з двох людей",
-  "Deckload is made and co-owned by Andrey Panteleev and Yehor Kompantsev, and published by Ksivok Games. It is coming to Steam for Windows, macOS and Linux, with full controller support, rebindable keys and an interface in 14 languages. The release date and price will be announced on the Steam page.": "Deckload роблять і разом володіють грою Андрій Пантелєєв та Єгор Компанцев, видає Ksivok Games. Гра вийде у Steam для Windows, macOS і Linux із повною підтримкою геймпада, перепризначенням клавіш та інтерфейсом 14 мовами. Дату виходу й ціну ми оголосимо на сторінці у Steam.",
+  "Deckload is made and co-owned by Andrey Panteleev and Yehor Kompantsev, and published by Ksivok Games. It is coming to Steam for Windows, macOS and Linux, with full controller support, rebindable keys and an interface in 14 languages. The release date and price will be announced on the Steam page.": "Deckload роблять і разом володіють грою Andrey Panteleev та Yehor Kompantsev, видає Ksivok Games. Гра вийде у Steam для Windows, macOS і Linux із повною підтримкою геймпада, перепризначенням клавіш та інтерфейсом 14 мовами. Дату виходу й ціну ми оголосимо на сторінці у Steam.",
   "Get in touch": "Зв'язатися з нами",
   "Questions about Deckload?": "Маєте запитання про Deckload?",
   "Have a question, an idea or a press request? Write to us through the <1>contact form</1> — choose Deckload — or come and talk in the <2>Deckload Discord</2>. Every message is read by the developers.": "Маєте запитання, ідею чи запит від преси? Напишіть нам через <1>форму зв'язку</1>, вибравши Deckload, або заходьте поговорити в <2>Discord Deckload</2>. Розробники читають кожне повідомлення.",
@@ -285,6 +285,6 @@
   "Steps to reproduce the problem.": "Як повторити проблему, крок за кроком.",
   "What you expected, and what happened instead.": "Чого ви очікували і що сталося насправді.",
   "There are no file uploads on this form. If a screenshot would help, mention it and I can follow up by email.": "Прикріпити файл до форми не можна. Якщо допоможе скриншот, згадайте про це, і я напишу вам поштою.",
-  "Andrey Panteleev": "Андрій Пантелєєв",
-  "Yehor Kompantsev": "Єгор Компанцев"
+  "Andrey Panteleev": "Andrey Panteleev",
+  "Yehor Kompantsev": "Yehor Kompantsev"
 }
