@@ -63,7 +63,7 @@ h1, h2, h3 {
 
 [id] { scroll-margin-top: 6rem; }
 
-a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible {
     outline: 3px solid var(--sky);
     outline-offset: 3px;
 }
@@ -102,7 +102,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     flex-shrink: 0;
     align-items: center;
     gap: 0.6rem;
-    font-family: var(--display);
+    font-family: 'Digitalt', 'Arial Black', Impact, sans-serif; /* the name looks the same in every language */
     font-size: 1.4rem;
     letter-spacing: 0.04em;
     white-space: nowrap;
@@ -113,7 +113,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .logo img { width: 40px; height: 40px; filter: drop-shadow(0 0 10px rgba(124, 58, 237, 0.7)); transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
 .logo:hover img { transform: rotate(180deg) scale(1.1); }
 
-.nav-links { display: flex; align-items: center; gap: 0.25rem 1.5rem; }
+.nav-links { display: flex; align-items: center; gap: 0.25rem 1.5rem; margin-left: auto; }
 
 .nav-links a {
     font-family: var(--display);
@@ -121,6 +121,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     letter-spacing: 0.04em;
     text-transform: uppercase;
     text-decoration: none;
+    white-space: nowrap;
     color: var(--cream);
     transition: color 0.2s ease;
 }
@@ -139,6 +140,17 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 }
 
 .nav-links .nav-cta:hover { background: #ffd86b; color: var(--ink); transform: scale(1.04); }
+
+/* Language menu: a plain <details>, so it opens without the script. */
+.lang-menu { position: relative; flex: none; }
+.lang-menu summary { display: flex; align-items: center; justify-content: center; gap: 0.4rem; min-width: 44px; min-height: 44px; padding: 0 0.8rem; border-radius: 999px; background: rgba(255, 255, 255, 0.12); color: var(--cream); font-size: 0.95rem; font-weight: 800; text-transform: uppercase; cursor: pointer; list-style: none; transition: background-color 0.2s ease; }
+.lang-menu summary::-webkit-details-marker { display: none; }
+.lang-menu summary:hover, .lang-menu[open] summary { background: rgba(255, 255, 255, 0.24); }
+.lang-menu .icon { width: 1.3rem; height: 1.3rem; }
+.lang-menu ul { position: absolute; top: calc(100% + 0.9rem); right: 0; display: grid; grid-template-columns: repeat(2, max-content); gap: 0.15rem; max-height: calc(100svh - 6.5rem); overflow-y: auto; padding: 0.5rem; border: var(--edge); border-radius: 18px; background: var(--paper); box-shadow: 5px 5px 0 var(--ink); list-style: none; }
+.lang-menu a { display: flex; align-items: center; min-height: 44px; padding: 0 1rem; border-radius: 11px; color: var(--ink); font-family: var(--text); font-weight: 700; text-decoration: none; white-space: nowrap; }
+.lang-menu a:hover { background: var(--sun); }
+.lang-menu a[aria-current] { background: var(--ink); color: var(--cream); }
 
 /* Chunky, pressable buttons */
 .web-button,
@@ -669,16 +681,23 @@ footer { padding: 4.5rem 2rem 2rem; background: var(--ink); color: var(--cream);
 
 @media (max-width: 900px) {
     .nav-links .nav-game { display: none; }
+    .nav-links { gap: 0.25rem 0.9rem; }
+}
+
+@media (max-width: 820px) {
+    .nav-links .nav-wide { display: none; }
 }
 
 @media (max-width: 640px) {
     body { font-size: 1rem; }
-    .nav-content { padding: 0.4rem 1rem 0.4rem 0.75rem; }
+    .nav-content { gap: 0.7rem; padding: 0.4rem 0.4rem 0.4rem 0.75rem; }
+    .lang-menu summary { padding: 0; }
+    .lang-menu summary span { display: none; }
+    .lang-menu a { padding: 0 0.8rem; }
     .logo { gap: 0.45rem; font-size: 1.05rem; }
     .logo img { width: 32px; height: 32px; }
     .nav-links { gap: 0 0.9rem; }
     .nav-links a { font-size: 0.92rem; }
-    .nav-links .nav-wide { display: none; }
     .hero { padding: 6.75rem 1.25rem 5rem; }
     .hero-kicker { margin-bottom: 1.1rem; font-size: 0.82rem; }
     .hero-lead { margin: 1.2rem 0 1.6rem; font-size: 1.1rem; }
@@ -704,8 +723,8 @@ footer { padding: 4.5rem 2rem 2rem; background: var(--ink); color: var(--cream);
     .game-tile.is-wide .game-info, .game-tile.is-big .game-info { padding: 1rem 1rem 1.1rem; }
     .game-info .tile-pitch { font-size: 0.95rem; }
     .pill { padding: 0.25rem 0.7rem; font-size: 0.84rem; }
-    .filters { display: grid; grid-template-columns: repeat(4, auto); gap: 0.4rem; width: 100%; }
-    .filters button { justify-content: center; padding-inline: 0.4rem; font-size: 0.92rem; }
+    .filters { gap: 0.4rem; width: 100%; }
+    .filters button { flex: 1 0 auto; justify-content: center; padding-inline: 0.4rem; font-size: 0.92rem; }
     .about { padding: 4.5rem 0 4rem; }
     .sticker-games { font-size: 1.4rem; }
     .sticker-games b { font-size: 4.4rem; }
@@ -716,7 +735,7 @@ footer { padding: 4.5rem 2rem 2rem; background: var(--ink); color: var(--cream);
     .footer-content { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.25rem; }
 }
 
-@media (max-width: 350px) {
+@media (max-width: 480px) {
     .logo span { display: none; }
 }
 
@@ -876,4 +895,34 @@ button.web-button:disabled { opacity: 0.5; cursor: not-allowed; transform: none;
     .release-panel { padding: 1.5rem; border-radius: 22px; box-shadow: 6px 6px 0 var(--ink); }
     .release-panel .web-button { width: 100%; }
     .team a { width: 100%; }
+}
+
+/* ---------- Languages ----------
+   The web fonts are Latin. Digitalt has no Cyrillic, Chinese, Japanese or Korean; Nunito's file has no Polish or Turkish
+   letters either. Where a font misses letters the whole text takes a system font, so no word is half in one and half in
+   the other. Game names keep lang="en" and with it the studio's face. */
+:lang(en) { --display: 'Digitalt', 'Arial Black', Impact, sans-serif; --text: 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif; }
+:lang(pl), :lang(tr) { --text: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+:lang(ru), :lang(uk) { --text: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; --display: var(--text); }
+:lang(zh-Hans) { --text: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', 'Noto Sans CJK SC', sans-serif; --display: var(--text); }
+:lang(zh-Hant) { --text: 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans TC', 'Noto Sans CJK TC', sans-serif; --display: var(--text); }
+:lang(ja) { --text: 'Hiragino Sans', 'Yu Gothic UI', Meiryo, 'Noto Sans JP', 'Noto Sans CJK JP', sans-serif; --display: var(--text); }
+:lang(ko) { --text: 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', 'Noto Sans CJK KR', sans-serif; --display: var(--text); }
+:lang(ko) { word-break: keep-all; }
+:lang(ja) { word-break: auto-phrase; }
+
+/* Display text in a system font: it needs the weight Digitalt has by itself and more leading. */
+:is(h1, h2, h3, .nav-links a, .web-button, .tape-track, .burst, .filters button, .sticker, .sticker b, .page-hero .eyebrow, .game-banner .page-lead, .shot.is-video figcaption, .feature-number):is(:lang(ru), :lang(uk), :lang(zh), :lang(ja), :lang(ko)) { font-weight: 800; letter-spacing: 0; }
+:is(h1, h2, h3, .hero h1, .page-hero h1, .feature-row h3, .game-banner .page-lead):is(:lang(ru), :lang(uk), :lang(zh), :lang(ja), :lang(ko)) { line-height: 1.15; }
+.burst:is(:lang(ru), :lang(uk), :lang(zh), :lang(ja), :lang(ko)) { font-size: 0.9rem; word-break: normal; }
+@media (max-width: 640px) { .burst:is(:lang(ru), :lang(uk), :lang(zh), :lang(ja), :lang(ko)) { font-size: 0.72rem; } }
+/* Bold Cyrillic capitals are wider than Digitalt. */
+.nav-links a:is(:lang(ru), :lang(uk)) { font-size: 0.95rem; }
+.sticker-platforms:is(:lang(ru), :lang(uk)) { font-size: 1.1rem; }
+.footer-section h3:is(:lang(ru), :lang(uk)), .is-four h3:is(:lang(ru), :lang(uk)) { font-size: 1.1rem; }
+@media (max-width: 1080px) { html:is(:lang(ru), :lang(uk)) .nav-links .nav-game { display: none; } }
+@media (max-width: 640px) {
+    .nav-links a:is(:lang(ru), :lang(uk)) { font-size: 0.76rem; }
+    .sticker-team:is(:lang(ru), :lang(uk)) { padding-inline: 0.5rem; font-size: 0.85rem; }
+    .sticker-platforms:is(:lang(ru), :lang(uk)) { font-size: 0.9rem; }
 }

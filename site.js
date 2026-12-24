@@ -37,6 +37,17 @@
     const year = document.getElementById('year');
     if (year) year.textContent = String(new Date().getFullYear());
 
+    // The language menu is a plain <details>; this only closes it on Escape or a click elsewhere.
+    const langMenu = document.getElementById('lang-menu');
+    if (langMenu) {
+        document.addEventListener('click', event => { if (!langMenu.contains(event.target)) langMenu.open = false; });
+        langMenu.addEventListener('keydown', event => {
+            if (event.key !== 'Escape' || !langMenu.open) return;
+            langMenu.open = false;
+            langMenu.querySelector('summary').focus();
+        });
+    }
+
     // Catalogue filter: every game stays in the HTML, so the page works (and is indexed) without it.
     const filters = document.getElementById('game-filters');
     const grid = document.getElementById('catalog-grid');
@@ -96,6 +107,8 @@
     const gameSelect = document.getElementById('game');
     const captcha = document.getElementById('contact-captcha');
     const endpoint = formEndpoint(form.dataset.formspreeId);
+    const text = form.dataset; // data-msg-*: the page's own language
+    const sendLabel = button.textContent;
     const sitekey = captcha?.dataset.sitekey;
     const configured = endpoint && typeof sitekey === 'string' && /^[A-Za-z0-9_-]{20,100}$/.test(sitekey);
     let captchaReady = false;
@@ -140,9 +153,9 @@
         submitting = true;
         fields.disabled = true;
         button.disabled = true;
-        button.textContent = 'Checking…';
+        button.textContent = text.msgChecking;
         form.setAttribute('aria-busy', 'true');
-        showStatus('Running the spam check. Your message has not been sent yet.', 'pending');
+        showStatus(text.msgCheckingstatus, 'pending');
         controller = new AbortController();
         const request = controller;
         const timeout = window.setTimeout(() => request.abort(), 25000);
@@ -152,8 +165,8 @@
             const token = await withAbort(window.grecaptcha.execute(sitekey, { action: 'submit' }), request.signal);
             if (request.signal.aborted || typeof token !== 'string' || !token.trim()) throw new Error('Spam check failed');
             data.set('g-recaptcha-response', token);
-            button.textContent = 'Sending…';
-            showStatus('Sending your message. Please wait for confirmation.', 'pending');
+            button.textContent = text.msgSending;
+            showStatus(text.msgSendingstatus, 'pending');
             posted = true;
             const response = await withAbort(window.fetch(endpoint, {
                 method: 'POST',
@@ -169,29 +182,29 @@
             if (submissionAccepted(response, payload)) {
                 form.reset();
                 if (game) gameSelect.value = game;
-                showStatus('Thank you! Your message has been sent. I will reply to the email address you provided.', 'success', true);
+                showStatus(text.msgSuccess, 'success', true);
             } else if (!response.ok || payload?.error || Array.isArray(payload?.errors)) {
                 const messages = Array.isArray(payload?.errors)
                     ? payload.errors.filter(error => typeof error?.message === 'string').slice(0, 3).map(error => error.message)
                     : typeof payload?.error === 'string' ? [payload.error] : [];
                 const detail = messages.join(' ').slice(0, 500);
                 showStatus(detail
-                    ? 'Please check your message: ' + detail + ' Your text has been kept. A new spam check will run when you retry.'
-                    : 'The service could not accept your message. Your text has been kept. Please try later or email inbox@ksivok-games.org.', 'error', true);
+                    ? text.msgRejected.replace('{detail}', () => detail)
+                    : text.msgRefused, 'error', true);
             } else {
-                showStatus('We could not confirm that your message was accepted. Your text has been kept. Please wait before retrying, or email inbox@ksivok-games.org.', 'error', true);
+                showStatus(text.msgUnconfirmed, 'error', true);
             }
         } catch (_) {
             showStatus(posted
-                ? 'We could not confirm that your message was sent. Your text has been kept. Please wait before retrying, check your connection, or email inbox@ksivok-games.org.'
-                : 'The spam check could not complete, so your message was not sent. Your text has been kept. Please try again or email inbox@ksivok-games.org.', 'error', true);
+                ? text.msgInterrupted
+                : text.msgCheckfailed, 'error', true);
         } finally {
             window.clearTimeout(timeout);
             controller = null;
             submitting = false;
             fields.disabled = false;
             button.disabled = !captchaReady || captchaFailed;
-            button.textContent = 'Send message';
+            button.textContent = sendLabel;
             form.removeAttribute('aria-busy');
         }
     });
@@ -200,7 +213,7 @@
 
     form.action = endpoint;
     fields.disabled = false;
-    showStatus('Loading the spam check. You can fill in your message while it loads.', 'info');
+    showStatus(text.msgLoading, 'info');
 
     function captchaError() {
         captchaFailed = true;
@@ -208,7 +221,7 @@
         window.clearTimeout(loadTimeout);
         if (!submitting) {
             button.disabled = true;
-            showStatus('The CAPTCHA could not load. Your text is still here. Please reload the page or email inbox@ksivok-games.org directly.', 'error');
+            showStatus(text.msgLoadfailed, 'error');
         }
     }
 
@@ -221,7 +234,7 @@
                 window.clearTimeout(loadTimeout);
                 captchaReady = true;
                 button.disabled = submitting;
-                if (!submitting) showStatus('Spam protection is ready. Send your message to receive confirmation here.', 'info');
+                if (!submitting) showStatus(text.msgReady, 'info');
             });
         } catch (_) { captchaError(); }
     };
@@ -241,7 +254,7 @@
         if (!submitting) {
             fields.disabled = false;
             button.disabled = !captchaReady || captchaFailed;
-            button.textContent = 'Send message';
+            button.textContent = sendLabel;
             form.removeAttribute('aria-busy');
         }
     });

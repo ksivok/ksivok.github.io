@@ -6,6 +6,23 @@
     <title>Ksivok Games — Indie Game Studio | Gardenkin, Deckload &amp; More</title>
     <meta name="description" content="Ksivok Games is a small indie game studio. Play the Gardenkin demo and wishlist Deckload on Steam, or try our free Android, browser and Roblox games.">
     <link rel="canonical" href="https://ksivok-games.org/">
+    <!-- i18n:alternates -->
+    <link rel="alternate" hreflang="en" href="https://ksivok-games.org/">
+    <link rel="alternate" hreflang="ru" href="https://ksivok-games.org/ru/">
+    <link rel="alternate" hreflang="de" href="https://ksivok-games.org/de/">
+    <link rel="alternate" hreflang="fr" href="https://ksivok-games.org/fr/">
+    <link rel="alternate" hreflang="es" href="https://ksivok-games.org/es/">
+    <link rel="alternate" hreflang="it" href="https://ksivok-games.org/it/">
+    <link rel="alternate" hreflang="pt-BR" href="https://ksivok-games.org/pt-br/">
+    <link rel="alternate" hreflang="pl" href="https://ksivok-games.org/pl/">
+    <link rel="alternate" hreflang="tr" href="https://ksivok-games.org/tr/">
+    <link rel="alternate" hreflang="uk" href="https://ksivok-games.org/uk/">
+    <link rel="alternate" hreflang="zh-Hans" href="https://ksivok-games.org/zh-cn/">
+    <link rel="alternate" hreflang="zh-Hant" href="https://ksivok-games.org/zh-tw/">
+    <link rel="alternate" hreflang="ja" href="https://ksivok-games.org/ja/">
+    <link rel="alternate" hreflang="ko" href="https://ksivok-games.org/ko/">
+    <link rel="alternate" hreflang="x-default" href="https://ksivok-games.org/">
+    <!-- /i18n:alternates -->
     <meta name="robots" content="index, follow, max-image-preview:large">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Ksivok Games">
@@ -26,7 +43,7 @@
     <link rel="manifest" href="/site.webmanifest">
     <link rel="preload" href="fonts/digitalt.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="style.css?v=2.2">
+    <link rel="stylesheet" href="style.css?v=2.3">
     <meta name="google-site-verification" content="waR8D4ip7t6BubK5UE8GR7LkjRyi_qyG5uVl_xgybJM">
     <script type="application/ld+json">
     {
@@ -60,7 +77,7 @@
           "@id": "https://ksivok-games.org/#website",
           "url": "https://ksivok-games.org/",
           "name": "Ksivok Games",
-          "inLanguage": "en",
+          "inLanguage": ["en", "ru", "de", "fr", "es", "it", "pt-BR", "pl", "tr", "uk", "zh-Hans", "zh-Hant", "ja", "ko"],
           "publisher": {
             "@id": "https://ksivok-games.org/#studio"
           }
@@ -282,13 +299,34 @@
         <div class="nav-content">
             <a class="logo brand-link" href="/" aria-label="Ksivok Games home"><img src="logo.svg" width="40" height="40" alt=""><span>KSIVOK GAMES</span></a>
             <div class="nav-links">
-                <a class="nav-wide nav-game" href="gardenkin.html">Gardenkin</a>
-                <a class="nav-wide nav-game" href="deckload.html">Deckload</a>
+                <a class="nav-wide nav-game" lang="en" href="gardenkin.html">Gardenkin</a>
+                <a class="nav-wide nav-game" lang="en" href="deckload.html">Deckload</a>
                 <a href="#games">Games</a>
                 <a href="#about">About</a>
                 <a href="contact.html">Contact</a>
                 <a class="nav-cta nav-wide" href="https://store.steampowered.com/app/5454520/Gardenkin/?utm_source=ksivok-games&amp;utm_medium=website&amp;utm_campaign=gardenkin" target="_blank" rel="noopener">Play the demo</a>
             </div>
+            <!-- i18n:switcher -->
+            <details class="lang-menu" id="lang-menu">
+                <summary aria-label="Language: English"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM2 12h20M12 2c-6 6-6 14 0 20M12 2c6 6 6 14 0 20"/></svg><span>en</span></summary>
+                <ul>
+                    <li><a href="/" hreflang="en" lang="en" aria-current="true">English</a></li>
+                    <li><a href="/ru/" hreflang="ru" lang="ru">Русский</a></li>
+                    <li><a href="/de/" hreflang="de" lang="de">Deutsch</a></li>
+                    <li><a href="/fr/" hreflang="fr" lang="fr">Français</a></li>
+                    <li><a href="/es/" hreflang="es" lang="es">Español</a></li>
+                    <li><a href="/it/" hreflang="it" lang="it">Italiano</a></li>
+                    <li><a href="/pt-br/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li>
+                    <li><a href="/pl/" hreflang="pl" lang="pl">Polski</a></li>
+                    <li><a href="/tr/" hreflang="tr" lang="tr">Türkçe</a></li>
+                    <li><a href="/uk/" hreflang="uk" lang="uk">Українська</a></li>
+                    <li><a href="/zh-cn/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+                    <li><a href="/zh-tw/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li>
+                    <li><a href="/ja/" hreflang="ja" lang="ja">日本語</a></li>
+                    <li><a href="/ko/" hreflang="ko" lang="ko">한국어</a></li>
+                </ul>
+            </details>
+            <!-- /i18n:switcher -->
         </div>
     </nav>
 
@@ -327,7 +365,7 @@
             <a class="feature-art" href="gardenkin.html" tabindex="-1" aria-hidden="true"><img src="images/gardenkin/card.webp" width="1200" height="800" alt="" loading="lazy"><span class="burst">Free demo!</span></a>
             <div class="game-info">
                 <p class="game-status">Free demo out now on Steam</p>
-                <h3><a href="gardenkin.html">Gardenkin</a></h3>
+                <h3 lang="en"><a href="gardenkin.html">Gardenkin</a></h3>
                 <p>Bring an overgrown community garden back to life. Grow crops and flowers, keep bees, meet seven neighbours and team up with little animal helpers.</p>
                 <ul class="game-tags"><li>Cozy sim</li><li>Single-player</li><li>Windows</li><li>macOS</li><li>Linux</li><li>9 languages</li><li>Controller</li></ul>
                 <div class="game-buttons">
@@ -341,7 +379,7 @@
             <a class="feature-art" href="deckload.html" tabindex="-1" aria-hidden="true"><img src="images/deckload/card.webp" width="1232" height="706" alt="" loading="lazy"><span class="burst">Wishlist it!</span></a>
             <div class="game-info">
                 <p class="game-status">Coming soon to Steam</p>
-                <h3><a href="deckload.html">Deckload</a></h3>
+                <h3 lang="en"><a href="deckload.html">Deckload</a></h3>
                 <p>Load your boat by hand, strap down every crate and sail through wind, fog, storms and night. A calm but demanding cargo sim where everything on deck is real physics.</p>
                 <ul class="game-tags"><li>Simulation</li><li>Physics</li><li>Windows</li><li>macOS</li><li>Linux</li></ul>
                 <div class="game-buttons">
@@ -368,7 +406,7 @@
             <li class="game-card game-tile is-big" data-platforms="android web">
                 <div class="tile-cover"><img src="images/covers/chicken-yeet.webp" width="560" height="560" loading="lazy" alt="Chicken Yeet cover art"></div>
                 <div class="game-info">
-                    <h3>Chicken Yeet</h3>
+                    <h3 lang="en">Chicken Yeet</h3>
                     <p class="tile-pitch">Time the power meter, launch a brave chicken into space and steer through glowing boost rings.</p>
                     <div class="game-buttons"><a class="pill" href="https://play.google.com/store/apps/details?id=com.ap.ksivok.games.chickenyeet" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-googleplay"/></svg>Google Play</a><a class="pill" href="https://playgama.com/game/chicken-yeet?clid=p_1f9fa6cd-94d2-43e5-a76a-eb5bfc798cc2" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Playgama</a><a class="pill" href="https://gamemonetize.com/chicken-yeet-game" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>GameMonetize</a></div>
                 </div>
@@ -376,35 +414,35 @@
             <li class="game-card game-tile" data-platforms="android">
                 <div class="tile-cover"><img src="images/covers/match-all-pairs.webp" width="560" height="560" loading="lazy" alt="Match All Pairs icon" class="is-icon"><p class="tile-pitch">Flip cards and match flags, emojis and animals across different grid sizes and game modes.</p></div>
                 <div class="game-info">
-                    <h3>Match All Pairs</h3>
+                    <h3 lang="en">Match All Pairs</h3>
                     <div class="game-buttons"><a class="pill" href="https://play.google.com/store/apps/details?id=com.ap.ksivok.games.memorypairs" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-googleplay"/></svg>Google Play</a></div>
                 </div>
             </li>
             <li class="game-card game-tile" data-platforms="android">
                 <div class="tile-cover"><img src="images/covers/find-a-letter.webp" width="512" height="512" loading="lazy" alt="Find A Letter icon" class="is-icon is-blue"><p class="tile-pitch">Spot the hidden letter in a grid of look-alikes before the timer runs out.</p></div>
                 <div class="game-info">
-                    <h3>Find A Letter</h3>
+                    <h3 lang="en">Find A Letter</h3>
                     <div class="game-buttons"><a class="pill" href="https://play.google.com/store/apps/details?id=com.findletter" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-googleplay"/></svg>Google Play</a></div>
                 </div>
             </li>
             <li class="game-card game-tile" data-platforms="web">
                 <div class="tile-cover"><img src="images/covers/magnet-sort.webp" width="560" height="560" loading="lazy" alt="Magnet Sort cover art"><p class="tile-pitch">Steer a magnetic crane, sort factory parts and chain massive combos in a fast arcade game.</p></div>
                 <div class="game-info">
-                    <h3>Magnet Sort</h3>
+                    <h3 lang="en">Magnet Sort</h3>
                     <div class="game-buttons"><a class="pill" href="https://playgama.com/game/magnet-sort?clid=p_1f9fa6cd-94d2-43e5-a76a-eb5bfc798cc2" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Playgama</a><a class="pill" href="https://gamemonetize.com/magnet-sort-game" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>GameMonetize</a></div>
                 </div>
             </li>
             <li class="game-card game-tile" data-platforms="web">
                 <div class="tile-cover"><img src="images/covers/museum-night-shift.webp" width="560" height="560" loading="lazy" alt="Museum Night Shift cover art"><p class="tile-pitch">Step into the museum after dark and take on the night shift.</p></div>
                 <div class="game-info">
-                    <h3>Museum Night Shift</h3>
+                    <h3 lang="en">Museum Night Shift</h3>
                     <div class="game-buttons"><a class="pill" href="https://playgama.com/game/museum-night-shift?clid=p_1f9fa6cd-94d2-43e5-a76a-eb5bfc798cc2" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Playgama</a><a class="pill" href="https://gamemonetize.com/museum-night-shift-game" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>GameMonetize</a></div>
                 </div>
             </li>
             <li class="game-card game-tile is-wide" id="monster-chain" data-platforms="android">
                 <div class="tile-cover"><img src="images/covers/monster-chain.webp" width="512" height="512" loading="lazy" alt="Monster Chain cover art"></div>
                 <div class="game-info">
-                    <h3>Monster Chain</h3>
+                    <h3 lang="en">Monster Chain</h3>
                     <p class="tile-pitch">Line up quirky monsters for the club: read the clues, rearrange the queue and solve 50 logic puzzles.</p>
                     <div class="game-buttons"><a class="pill" href="https://play.google.com/store/apps/details?id=com.ap.ksivok.games.monsterchain" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-googleplay"/></svg>Google Play</a></div>
                 </div>
@@ -412,7 +450,7 @@
             <li class="game-card game-tile is-wide" data-platforms="web">
                 <div class="tile-cover"><img src="images/covers/dungeon-shop-rush.webp" width="560" height="560" loading="lazy" alt="Dungeon Shop Rush cover art"></div>
                 <div class="game-info">
-                    <h3>Dungeon Shop Rush</h3>
+                    <h3 lang="en">Dungeon Shop Rush</h3>
                     <p class="tile-pitch">Build a dungeon shop, serve adventurers and grow your fantasy business.</p>
                     <div class="game-buttons"><a class="pill" href="https://playgama.com/game/dungeon-shop-rush?clid=p_1f9fa6cd-94d2-43e5-a76a-eb5bfc798cc2" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Playgama</a></div>
                 </div>
@@ -420,21 +458,21 @@
             <li class="game-card game-tile" data-platforms="web">
                 <div class="tile-cover"><img src="images/covers/oddwish-well.webp" width="560" height="560" loading="lazy" alt="Oddwish Well cover art"><p class="tile-pitch">Explore Oddwish Well and discover what waits below the surface.</p></div>
                 <div class="game-info">
-                    <h3>Oddwish Well</h3>
+                    <h3 lang="en">Oddwish Well</h3>
                     <div class="game-buttons"><a class="pill" href="https://playgama.com/game/oddwish-well?clid=p_1f9fa6cd-94d2-43e5-a76a-eb5bfc798cc2" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Playgama</a></div>
                 </div>
             </li>
             <li class="game-card game-tile" data-platforms="roblox">
                 <div class="tile-cover"><img src="images/covers/miner-wars-ore-clash.webp" width="512" height="512" loading="lazy" alt="Miner Wars: Ore Clash cover art"><p class="tile-pitch">Pick a class, join a team and fight over the central stone in intense team PvP.</p></div>
                 <div class="game-info">
-                    <h3>Miner Wars: Ore Clash</h3>
+                    <h3 lang="en">Miner Wars: Ore Clash</h3>
                     <div class="game-buttons"><a class="pill" href="https://www.roblox.com/games/90997023164362/Miner-Wars-Ore-Clash" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-roblox"/></svg>Roblox</a></div>
                 </div>
             </li>
             <li class="game-card game-tile is-big" data-platforms="roblox">
                 <div class="tile-cover"><img src="images/covers/jump-power-be-goat.webp" width="512" height="512" loading="lazy" alt="+1 Jump Power: Be GOAT cover art"></div>
                 <div class="game-info">
-                    <h3>+1 Jump Power: Be GOAT</h3>
+                    <h3 lang="en">+1 Jump Power: Be GOAT</h3>
                     <p class="tile-pitch">Every jump gives you Power: climb the mountain, collect Cups and rebirth for multipliers.</p>
                     <div class="game-buttons"><a class="pill" href="https://www.roblox.com/games/76560844572572/1-Jump-Power-Be-GOAT" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-roblox"/></svg>Play on Roblox</a></div>
                 </div>
@@ -442,7 +480,7 @@
             <li class="game-card game-tile is-wide" data-platforms="roblox">
                 <div class="tile-cover"><img src="images/covers/fight-for-brainrot.webp" width="512" height="512" loading="lazy" alt="FIGHT FOR BRAINROT cover art"></div>
                 <div class="game-info">
-                    <h3>FIGHT FOR BRAINROT</h3>
+                    <h3 lang="en">FIGHT FOR BRAINROT</h3>
                     <p class="tile-pitch">Grab Brainrots in the centre, carry them to your base and merge units for huge multipliers.</p>
                     <div class="game-buttons"><a class="pill" href="https://www.roblox.com/games/95898771726648/FIGHT-FOR-BRAINROT" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-roblox"/></svg>Play on Roblox</a></div>
                 </div>
@@ -521,6 +559,6 @@
             <p>&copy; <span id="year"></span> Ksivok Games. All rights reserved.</p>
         </div>
     </footer>
-    <script src="site.js?v=2.2" defer></script>
+    <script src="site.js?v=2.3" defer></script>
 </body>
 </html>

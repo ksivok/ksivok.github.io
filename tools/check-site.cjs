@@ -6,6 +6,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
+const { LANGS, PAGES, build, read, urlOf, alternates } = require('./build-i18n.cjs');
 const root = path.resolve(__dirname, '..');
 const source = fs.readFileSync(path.join(root, 'site.js'), 'utf8');
 const { formEndpoint, selectedGame, submissionAccepted } = require(path.join(root, 'site.js'));
@@ -71,6 +72,45 @@ function localReference(value, from) {
 const indexedPages = ['index.html', 'gardenkin.html', 'deckload.html', 'contact.html', 'privacy.html', 'terms.html',
     'chicken-yeet-privacy.html', 'monster-chain-privacy.html'];
 const allPages = indexedPages.concat('404.html');
+const versions = LANGS.slice(1).flatMap(({ dir, lang }) => PAGES.map(page => ({ dir, lang, page, file: dir + '/' + page })));
+for (const { file } of versions) { indexedPages.push(file); allPages.push(file); }
+const versionOf = file => versions.find(version => version.file === file) || { dir: '', lang: 'en', page: file };
+
+check('language versions are complete and match what tools/build-i18n.cjs generates', () => {
+    const { files, problems } = build();
+    assert.deepEqual(problems, [], 'texts missing or unused in i18n/');
+    for (const [file, text] of files) {
+        assert.ok(fs.existsSync(path.join(root, file)) && read(file) === text, file + ' is out of date: run node tools/build-i18n.cjs');
+    }
+    for (const { file, page } of versions) {
+        assert.deepEqual(readDocument(file).ids, readDocument(page).ids, file + ' differs in structure from ' + page);
+    }
+    const shots = 'images/deckload/screens';
+    const translated = dir => ['', 'full/'].flatMap(size => fs.readdirSync(path.join(root, shots, size + dir)).map(name => size + name)).sort();
+    for (const { dir } of LANGS.slice(2)) assert.deepEqual(translated(dir), translated(LANGS[1].dir), 'translated screenshots of ' + dir);
+});
+
+check('hreflang links are reciprocal and every page has the language menu', () => {
+    for (const page of allPages) {
+        const { dir, page: name } = versionOf(page);
+        const { tags } = readDocument(page);
+        const links = tags.filter(node => node.tag === 'link' && node.attrs.rel === 'alternate').map(node => [node.attrs.hreflang, node.attrs.href]);
+        // The same full set on every version, its own address included, is what makes the links reciprocal.
+        assert.deepEqual(links, PAGES.includes(name) ? alternates(name) : [], page + ' hreflang');
+        if (!PAGES.includes(name) && name !== '404.html') continue;
+        const menu = tags.filter(node => node.tag === 'a' && node.attrs.hreflang);
+        const target = PAGES.includes(name) ? name : 'index.html';
+        assert.deepEqual(menu.map(node => 'https://ksivok-games.org' + node.attrs.href), LANGS.map(entry => urlOf(entry.dir, target)), page + ' language menu');
+        assert.deepEqual(menu.filter(node => node.attrs['aria-current']).map(node => node.attrs.hreflang), [versionOf(page).lang], page + ' current language');
+        // A translated page leads to other languages only through that menu.
+        if (dir) for (const node of tags) {
+            if (node.tag !== 'a' || node.attrs.hreflang) continue;
+            const url = new URL(node.attrs.href, urlOf(dir, name));
+            if (url.origin !== 'https://ksivok-games.org' || !/(?:\/|\.html)$/.test(url.pathname) || /(?:privacy|terms)\.html$/.test(url.pathname)) continue;
+            assert.ok(url.pathname.startsWith('/' + dir + '/'), page + ' leaves its language: ' + node.attrs.href);
+        }
+    }
+});
 
 check('local page links, assets, anchors, and unique IDs', () => {
     for (const page of allPages) {
@@ -103,14 +143,16 @@ check('search and sharing metadata on every page', () => {
     for (const page of allPages) {
         const doc = readDocument(page);
         const indexed = indexedPages.includes(page);
-        const url = 'https://ksivok-games.org/' + (page === 'index.html' ? '' : page);
-        assert.equal(doc.tags.find(node => node.tag === 'html')?.attrs.lang, 'en', page + ' must declare its language');
+        const { dir, lang, page: name } = versionOf(page);
+        const url = urlOf(dir, name);
+        const wide = /^(?:zh|ja|ko)/.test(lang); // these say the same in fewer, wider characters
+        assert.equal(doc.tags.find(node => node.tag === 'html')?.attrs.lang, lang, page + ' must declare its language');
         const title = decode((doc.html.match(/<title>([^<]*)<\/title>/i) || [])[1] || '').trim();
-        assert.ok(title.length >= 15 && title.length <= 65, page + ' title length is ' + title.length);
+        assert.ok(title.length >= 15 && title.length <= (lang === 'en' ? 65 : 72), page + ' title length is ' + title.length);
         assert.ok(!titles.has(title), page + ' repeats another page title');
         titles.add(title);
         const description = metaContent(doc, 'name', 'description') || '';
-        assert.ok(description.length >= 70 && description.length <= 170, page + ' description length is ' + description.length);
+        assert.ok(description.length >= (wide ? 40 : 70) && description.length <= 170, page + ' description length is ' + description.length);
         assert.ok(!descriptions.has(description), page + ' repeats another page description');
         descriptions.add(description);
         assert.equal(doc.tags.filter(node => node.tag === 'h1').length, 1, page + ' must have exactly one h1');
@@ -161,7 +203,7 @@ check('robots.txt, sitemap.xml, and Steam campaign links', () => {
     assert.match(robots, /^Sitemap: https:\/\/ksivok-games\.org\/sitemap\.xml$/m);
     const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
     const listed = Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g), match => match[1]).sort();
-    const expected = indexedPages.map(page => 'https://ksivok-games.org/' + (page === 'index.html' ? '' : page)).sort();
+    const expected = indexedPages.map(page => urlOf(versionOf(page).dir, versionOf(page).page)).sort();
     assert.deepEqual(listed, expected, 'sitemap.xml must list exactly the indexable pages');
     for (const page of allPages) {
         for (const node of readDocument(page).tags) {
@@ -282,6 +324,10 @@ check('acceptance validator requires successful JSON with Formspree thanks desti
     }
 });
 
+// The page's data-msg-* texts, as the browser exposes them: data-msg-ready -> msgReady.
+const messages = Object.fromEntries(Object.entries(form.attrs).filter(([name]) => name.startsWith('data-msg-'))
+    .map(([name, value]) => ['msg' + name[9].toUpperCase() + name.slice(10), value]));
+
 function fixture(config = {}) {
     const formId = 'formId' in config ? config.formId : 'testform';
     const sitekey = 'sitekey' in config ? config.sitekey : contact.byId('contact-captcha')?.attrs['data-sitekey'];
@@ -305,7 +351,7 @@ function fixture(config = {}) {
     }
     const elements = {
         year: element({ textContent: '' }),
-        'contact-form': element({ dataset: { formspreeId: formId }, action: form.attrs.action,
+        'contact-form': element({ dataset: { ...messages, formspreeId: formId }, action: form.attrs.action,
             checkValidity: () => config.valid !== false, reportValidity: () => config.valid !== false,
             submit() { nativeSubmissions++; }, requestSubmit() { nativeSubmissions++; } }),
         'contact-fields': element({ disabled: true }),
