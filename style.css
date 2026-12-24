@@ -903,7 +903,7 @@ button.web-button:disabled { opacity: 0.5; cursor: not-allowed; transform: none;
    the other. Game names keep lang="en" and with it the studio's face. */
 :lang(en) { --display: 'Digitalt', 'Arial Black', Impact, sans-serif; --text: 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif; }
 :lang(pl), :lang(tr) { --text: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
-:lang(ru), :lang(uk) { --text: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; --display: var(--text); }
+:lang(ru), :lang(uk), :lang(be) { --text: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; --display: var(--text); }
 :lang(zh-Hans) { --text: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', 'Noto Sans CJK SC', sans-serif; --display: var(--text); }
 :lang(zh-Hant) { --text: 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans TC', 'Noto Sans CJK TC', sans-serif; --display: var(--text); }
 :lang(ja) { --text: 'Hiragino Sans', 'Yu Gothic UI', Meiryo, 'Noto Sans JP', 'Noto Sans CJK JP', sans-serif; --display: var(--text); }
@@ -912,17 +912,17 @@ button.web-button:disabled { opacity: 0.5; cursor: not-allowed; transform: none;
 :lang(ja) { word-break: auto-phrase; }
 
 /* Display text in a system font: it needs the weight Digitalt has by itself and more leading. */
-:is(h1, h2, h3, .nav-links a, .web-button, .tape-track, .burst, .filters button, .sticker, .sticker b, .page-hero .eyebrow, .game-banner .page-lead, .shot.is-video figcaption, .feature-number):is(:lang(ru), :lang(uk), :lang(zh), :lang(ja), :lang(ko)) { font-weight: 800; letter-spacing: 0; }
-:is(h1, h2, h3, .hero h1, .page-hero h1, .feature-row h3, .game-banner .page-lead):is(:lang(ru), :lang(uk), :lang(zh), :lang(ja), :lang(ko)) { line-height: 1.15; }
-.burst:is(:lang(ru), :lang(uk), :lang(zh), :lang(ja), :lang(ko)) { font-size: 0.9rem; word-break: normal; }
-@media (max-width: 640px) { .burst:is(:lang(ru), :lang(uk), :lang(zh), :lang(ja), :lang(ko)) { font-size: 0.72rem; } }
+:is(h1, h2, h3, .nav-links a, .web-button, .tape-track, .burst, .filters button, .sticker, .sticker b, .page-hero .eyebrow, .game-banner .page-lead, .shot.is-video figcaption, .feature-number):is(:lang(ru), :lang(uk), :lang(be), :lang(zh), :lang(ja), :lang(ko)) { font-weight: 800; letter-spacing: 0; }
+:is(h1, h2, h3, .hero h1, .page-hero h1, .feature-row h3, .game-banner .page-lead):is(:lang(ru), :lang(uk), :lang(be), :lang(zh), :lang(ja), :lang(ko)) { line-height: 1.15; }
+.burst:is(:lang(ru), :lang(uk), :lang(be), :lang(zh), :lang(ja), :lang(ko)) { font-size: 0.9rem; word-break: normal; }
+@media (max-width: 640px) { .burst:is(:lang(ru), :lang(uk), :lang(be), :lang(zh), :lang(ja), :lang(ko)) { font-size: 0.72rem; } }
 /* Bold Cyrillic capitals are wider than Digitalt. */
-.nav-links a:is(:lang(ru), :lang(uk)) { font-size: 0.95rem; }
-.sticker-platforms:is(:lang(ru), :lang(uk)) { font-size: 1.1rem; }
-.footer-section h3:is(:lang(ru), :lang(uk)), .is-four h3:is(:lang(ru), :lang(uk)) { font-size: 1.1rem; }
-@media (max-width: 1080px) { html:is(:lang(ru), :lang(uk)) .nav-links .nav-game { display: none; } }
+.nav-links a:is(:lang(ru), :lang(uk), :lang(be)) { font-size: 0.95rem; }
+.sticker-platforms:is(:lang(ru), :lang(uk), :lang(be)) { font-size: 1.1rem; }
+.footer-section h3:is(:lang(ru), :lang(uk), :lang(be)), .is-four h3:is(:lang(ru), :lang(uk), :lang(be)) { font-size: 1.1rem; }
+@media (max-width: 1080px) { html:is(:lang(ru), :lang(uk), :lang(be)) .nav-links .nav-game { display: none; } }
 @media (max-width: 640px) {
-    .nav-links a:is(:lang(ru), :lang(uk)) { font-size: 0.76rem; }
-    .sticker-team:is(:lang(ru), :lang(uk)) { padding-inline: 0.5rem; font-size: 0.85rem; }
-    .sticker-platforms:is(:lang(ru), :lang(uk)) { font-size: 0.9rem; }
+    .nav-links a:is(:lang(ru), :lang(uk), :lang(be)) { font-size: 0.76rem; }
+    .sticker-team:is(:lang(ru), :lang(uk), :lang(be)) { padding-inline: 0.5rem; font-size: 0.85rem; }
+    .sticker-platforms:is(:lang(ru), :lang(uk), :lang(be)) { font-size: 0.9rem; }
 }

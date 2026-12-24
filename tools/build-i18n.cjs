@@ -26,6 +26,7 @@ const LANGS = [
     { dir: 'pl', lang: 'pl', name: 'Polski' },
     { dir: 'tr', lang: 'tr', name: 'Türkçe' },
     { dir: 'uk', lang: 'uk', name: 'Українська' },
+    { dir: 'be', lang: 'be', name: 'Беларуская' },
     { dir: 'zh-cn', lang: 'zh-Hans', name: '简体中文' },
     { dir: 'zh-tw', lang: 'zh-Hant', name: '繁體中文' },
     { dir: 'ja', lang: 'ja', name: '日本語' },
