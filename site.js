@@ -70,7 +70,8 @@
         buttons.forEach(button => button.addEventListener('click', () => applyFilter(button.dataset.filter)));
     }
 
-    // Gameplay clips: muted loops that play only while on screen. Without this they are plain videos with controls.
+    // Gameplay clips: quiet loops without the player bar that play only while on screen; a click, Enter or Space pauses one.
+    // Without the script, with reduced motion or when the browser refuses to autoplay they stay plain videos with controls.
     const clips = document.getElementById('clips');
     if (clips && 'IntersectionObserver' in window
             && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
@@ -81,7 +82,7 @@
                     video.dataset.onScreen = '1';
                     if (video.dataset.held !== '1') {
                         const started = video.play();
-                        if (started && started.catch) started.catch(function () {});
+                        if (started && started.catch) started.catch(function (error) { if (error.name === 'NotAllowedError') video.controls = true; });
                     }
                 } else {
                     video.dataset.onScreen = '';
@@ -91,6 +92,15 @@
         }, { threshold: 0.4 });
         Array.from(clips.querySelectorAll('video')).forEach(function (video) {
             video.muted = true;
+            video.controls = false;
+            video.tabIndex = 0;
+            const toggle = function (event) {
+                if (video.controls || (event.type === 'keydown' && event.key !== 'Enter' && event.key !== ' ')) return;
+                event.preventDefault();
+                if (video.paused) video.play().catch(function () {}); else video.pause();
+            };
+            video.addEventListener('click', toggle);
+            video.addEventListener('keydown', toggle);
             // A pause the visitor makes is kept: the clip does not restart when it scrolls back into view.
             video.addEventListener('pause', function () { if (video.dataset.onScreen === '1') video.dataset.held = '1'; });
             video.addEventListener('play', function () { video.dataset.held = ''; });

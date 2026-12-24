@@ -63,7 +63,7 @@ h1, h2, h3 {
 
 [id] { scroll-margin-top: 6rem; }
 
-a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible {
+a:focus-visible, video:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible {
     outline: 3px solid var(--sky);
     outline-offset: 3px;
 }
